@@ -1,0 +1,869 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡力 | RPA技术支持专家 &amp; 教练</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#0e9f6e',
+                        accent: '#7e3af2',
+                        dark: '#111827',
+                        light: '#f9fafb'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1;
+            }
+            .section-padding {
+                @apply py-16 md:py-24;
+            }
+            .skill-bar {
+                @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+            }
+            .skill-progress {
+                @apply h-full bg-primary rounded-full transition-all duration-1000 ease-out;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a56db;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e429f;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 打字机效果 */
+        .typewriter h1 {
+            overflow: hidden;
+            border-right: .15em solid #1a56db;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #1a56db; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full bg-white bg-opacity-90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-primary flex items-center">
+                <i class="fa fa-shield mr-2"></i>
+                <span>卡力 | RPA专家</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-700 hover:text-primary transition-colors">关于我</a>
+                <a href="#skills" class="text-gray-700 hover:text-primary transition-colors">专业技能</a>
+                <a href="#workflow" class="text-gray-700 hover:text-primary transition-colors">工作流程</a>
+                <a href="#collaboration" class="text-gray-700 hover:text-primary transition-colors">协作方式</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">联系方式</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#about" class="text-gray-700 hover:text-primary transition-colors py-2">关于我</a>
+                <a href="#skills" class="text-gray-700 hover:text-primary transition-colors py-2">专业技能</a>
+                <a href="#workflow" class="text-gray-700 hover:text-primary transition-colors py-2">工作流程</a>
+                <a href="#collaboration" class="text-gray-700 hover:text-primary transition-colors py-2">协作方式</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary transition-colors py-2">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-8 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="typewriter mb-6">
+                        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">卡力</h1>
+                    </div>
+                    <p class="text-xl text-gray-600 mb-6">RPA技术支持专家 &amp; 教练</p>
+                    <p class="text-gray-700 mb-8">专注于为浙江区域客户提供深度技术后援，解决复杂技术问题，保障客户项目落地，并赋能团队技术能力。</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#about" class="bg-primary hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg">
+                            了解更多
+                        </a>
+                        <a href="#contact" class="bg-white hover:bg-gray-100 text-primary font-medium py-2 px-6 rounded-lg border border-primary transition-colors">
+                            联系我
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-2/5" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full blur-lg opacity-30"></div>
+                        <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/4da649169612428e825fb8bdaeaa703b~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20260313163252D9368BCF35733C2E54D0&amp;rrcfp=e75484ac&amp;x-expires=1773995572&amp;x-signature=qUbEAM%2F40iopmNv0Iwg04mNCeBk%3D" alt="卡力的头像" class="relative z-10 w-64 h-64 object-cover rounded-full mx-auto border-4 border-white shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 关于我 -->
+    <section id="about" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">关于我</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white rounded-xl shadow-card p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">基本信息与角色定位</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4"><span class="font-semibold">姓名：</span>卡力</p>
+                            <p class="mb-4"><span class="font-semibold">部门：</span>客户价值增长部-浙江业务组</p>
+                            <p class="mb-4"><span class="font-semibold">岗位：</span>技术支持专家 / RPA教练</p>
+                            <p class="mb-4"><span class="font-semibold">工作地点：</span>杭州市</p>
+                            <p class="mb-4"><span class="font-semibold">报告对象：</span>浙江业务组负责人</p>
+                        </div>
+                        <div>
+                            <p class="mb-4"><span class="font-semibold">核心协作方：</span>浙江组客户成功经理、其他RPA教练、在线工程师、产品研发团队</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8 mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">我的角色</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="text-xl font-bold text-primary mb-4 flex items-center">
+                                <i class="fa fa-users mr-2"></i>
+                                对客户
+                            </h4>
+                            <p class="text-gray-700">
+                                我是问题终结者，负责诊断和解决客户在RPA实施、AI应用（如验证码处理、短信转发器）过程中的技术难题，确保自动化流程稳定运行。
+                            </p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h4 class="text-xl font-bold text-secondary mb-4 flex items-center">
+                                <i class="fa fa-graduation-cap mr-2"></i>
+                                对团队
+                            </h4>
+                            <p class="text-gray-700">
+                                我是技术教练与资源支撑，通过担任实战营讲师、响应"火力召唤"等方式，将我的技术专长转化为团队的可复用能力，并为同事的客户拜访、方案评估提供现场技术支援。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">工作职责与日常任务</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr>
+                                    <th class="py-3 px-4 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">职责类别</th>
+                                    <th class="py-3 px-4 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">具体任务</th>
+                                    <th class="py-3 px-4 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">典型频率/场景</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="py-4 px-4 font-medium">客户技术支持</td>
+                                    <td class="py-4 px-4">处理浙江业务组客户的线上/线下技术咨询与紧急问题</td>
+                                    <td class="py-4 px-4">日常高频，响应"火力召唤"系统（龙级、天灾级等）</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium"></td>
+                                    <td class="py-4 px-4">为客户提供远程或现场技术答疑、方案调试</td>
+                                    <td class="py-4 px-4">根据客户预约或业务同学需求安排</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium">实战营教学</td>
+                                    <td class="py-4 px-4">担任影刀线下/线上实战营讲师，讲授专项课程（如《验证码解决方案》）</td>
+                                    <td class="py-4 px-4">按实训营排期，如2026年3月18日线上实训营</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium"></td>
+                                    <td class="py-4 px-4">为实战营提供技术后援支持，解答学员实操问题</td>
+                                    <td class="py-4 px-4">实战营举办期间</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium">团队技术赋能</td>
+                                    <td class="py-4 px-4">响应业务组同事的"火力支援"请求，协助进行客户拜访、需求评估</td>
+                                    <td class="py-4 px-4">根据多维表任务认领</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium"></td>
+                                    <td class="py-4 px-4">在内部技术群中提供解决方案建议</td>
+                                    <td class="py-4 px-4">日常，针对具体技术难题</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium">技术探索与沉淀</td>
+                                    <td class="py-4 px-4">跟进前沿技术（如OpenClaw），进行技术预研与内部分享</td>
+                                    <td class="py-4 px-4">周期性，如参与部门技术探索活动</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4 font-medium"></td>
+                                    <td class="py-4 px-4">分析系统性技术问题，并推动解决</td>
+                                    <td class="py-4 px-4">问题驱动</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业技能 -->
+    <section id="skills" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">专业技能</h2>
+                <p class="text-xl text-gray-600">我的技术专长与能力领域</p>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/98893794d7e249cfbc4bc335e06ca8a8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026031315573598C8C3130C763A64ADE9&amp;rrcfp=f06b921b&amp;x-expires=1775980691&amp;x-signature=%2ByTB3L6ysUx%2FGl9XXQOkRnYDnyw%3D" alt="验证码解决方案" class="w-8 h-8 object-contain">
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">解决方案</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            核心专长。熟悉各种场景的工具平台使用以及可执行落地方式，进行方案需求评估，方案设计，关键技术卡点梳理解决等。
+                        </p>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">典型应用场景</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>讲授《验证码解决方案》课程</li>
+                                <li>方案实现存在卡点，需要与ai相关结合场景等</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/98893794d7e249cfbc4bc335e06ca8a8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026031315573598C8C3130C763A64ADE9&amp;rrcfp=f06b921b&amp;x-expires=1775980691&amp;x-signature=%2ByTB3L6ysUx%2FGl9XXQOkRnYDnyw%3D" alt="RPA技术支持" class="w-8 h-8 object-contain">
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">RPA技术支持</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            深入理解影刀RPA设计器、运行器原理，能快速诊断流程执行失败、元素定位异常、数据对接错误等问题。
+                        </p>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">典型应用场景</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>响应客户紧急报障</li>
+                                <li>为业务同学提供的解决方案进行技术可行性评估</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/98893794d7e249cfbc4bc335e06ca8a8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026031315573598C8C3130C763A64ADE9&amp;rrcfp=f06b921b&amp;x-expires=1775980691&amp;x-signature=%2ByTB3L6ysUx%2FGl9XXQOkRnYDnyw%3D" alt="客户问题诊断" class="w-8 h-8 object-contain">
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">客户问题诊断</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            擅长从模糊的问题描述中定位技术根因，具备跨平台（Web、桌面应用、移动端）问题排查能力。
+                        </p>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">典型应用场景</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>解决如"iOS企微信息推送不同步"等集成类问题</li>
+                                <li>处理"安卓短信转发失败"等移动端技术难题</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover" data-aos="fade-up" data-aos-delay="400">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/98893794d7e249cfbc4bc335e06ca8a8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026031315573598C8C3130C763A64ADE9&amp;rrcfp=f06b921b&amp;x-expires=1775980691&amp;x-signature=%2ByTB3L6ysUx%2FGl9XXQOkRnYDnyw%3D" alt="实战营教学" class="w-8 h-8 object-contain">
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">课程教学</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            具备将复杂技术转化为易懂课程的能力，教学风格注重实操与互动，能有效提升学员实战技能。
+                        </p>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-2">典型应用场景</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>负责线上线下实战营的专项技术课程讲授，根据客户需求完成对应的课程培训</li>
+                                <li>为学员提供技术辅导与问题解答</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8" data-aos="fade-up" data-aos-delay="500">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">技能水平评估</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">解决方案</span>
+                                <span>专家级 (95%)</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">RPA技术支持</span>
+                                <span>高级 (90%)</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">客户问题诊断</span>
+                                <span>高级 (88%)</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">实战营教学</span>
+                                <span>高级 (85%)</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">新技术探索</span>
+                                <span>中级 (80%)</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作流程 -->
+    <section id="workflow" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">工作流程</h2>
+                <p class="text-xl text-gray-600">我的工作习惯与时间管理</p>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-card p-8 mb-8" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">工作模式与时间管理</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-primary mb-4">日程节奏</h4>
+                            <p class="text-gray-700 mb-4">
+                                工作时间主要围绕客户预约、实战营日程和火力召唤任务展开。我会优先处理标定为"龙级"、"天灾级"的紧急客户问题。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-secondary mb-4">专注与协作平衡</h4>
+                            <p class="text-gray-700 mb-4">
+                                需要深度技术攻关时会保持专注，减少打扰；但对于团队紧急协作请求，会及时切换上下文提供支援。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8 mb-8" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">技术处理习惯</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa fa-wrench mr-2 text-primary"></i>
+                                善用工具
+                            </h4>
+                            <p class="text-gray-700">
+                                熟练使用飞书多维表、文档进行任务协同与知识沉淀。
+                            </p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa fa-search mr-2 text-secondary"></i>
+                                发散思维
+                            </h4>
+                            <p class="text-gray-700">
+                                面对技术挑战，擅长从多角度思考，探索创新解决方案，不局限于常规思路。
+                            </p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa fa-border-all mr-2 text-accent"></i>
+                                边界清晰
+                            </h4>
+                            <p class="text-gray-700">
+                                对于明确的系统bug或产品功能缺失，会推动向产品研发团队反馈，并跟踪进展。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">紧急情况处理</h3>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fa fa-exclamation-triangle text-yellow-400 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h4 class="text-lg font-bold text-gray-800 mb-2">重要提示</h4>
+                                <p class="text-gray-700">
+                                    当我外出或请假时（如聊天记录中曾出现"卡力请假中"的情况），紧急的技术问题请通过"火力召唤"系统由其他RPA教练认领，或在我的待办中明确标注，我会在返回后第一时间处理。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 协作方式 -->
+    <section id="collaboration" class="section-padding bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">协作方式</h2>
+                <p class="text-xl text-gray-600">最佳合作方式建议</p>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-card p-8 mb-8" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">沟通渠道偏好</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-400">
+                            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa fa-bolt mr-2 text-red-500"></i>
+                                紧急/正式协作
+                            </h4>
+                            <p class="text-gray-700">最高效的方式                   可以直接飞书私我，明确公司名、具体时间、目的和需要我准备内容。我这边会直接拉起飞书日程。
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-400">
+                            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa fa-comments mr-2 text-blue-500"></i>
+                                日常技术讨论
+                            </h4>
+                            <p class="text-gray-700">
+                                飞书群聊（浙江业务组、RPA教练群等），建议直接来工位找我。                               不要吝啬您的提问，我群内会优先查看问题进行测试，在掌握足够信息后给出回复，关注问题进度可以直接找我
+                            </p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
+                            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa fa-comments-o mr-2 text-green-500"></i>
+                                复杂问题深聊
+                            </h4>
+                            <p class="text-gray-700">
+                                飞书私信或电话会议。对于需要多轮沟通或屏幕共享的技术难题，可直接发起私信，我会拉起预定会议会议，进行集中性的问题答疑和技术讨论。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8 mb-8" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">我的沟通特点</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                                <i class="fa fa-shield text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800 mb-2">谨慎专业</h4>
+                                <p class="text-gray-700">
+                                    如果我的回复过慢，请不要担心，在群聊中发言前我习惯于充分思考，确保建议准确、可行，避免信息干扰。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                                <i class="fa fa-search text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800 mb-2">关注细节</h4>
+                                <p class="text-gray-700">
+                                    讨论技术方案前，我会重点优先关注客观因素影响，比如系统权限、环境配置、异常边界等细节，这是解决问题的关键。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                                <i class="fa fa-bullseye text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800 mb-2">结果导向</h4>
+                                <p class="text-gray-700">
+                                    我的沟通以解决问题为目标，请直接明确具体问题，而不是笼统“需要解决，无法运行”等无效果抱怨，倾向于提供可直接操作的步骤或明确的后续行动建议。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0 mr-4">
+                                <i class="fa fa-handshake-o text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-800 mb-2">乐于支援</h4>
+                                <p class="text-gray-700">
+                                    对于同事的求助我始终会响应积极，请不要吝啬问题和想法，日程空闲情况可以直接找我约我。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-8" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">最佳合作方式建议</h3>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-primary mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-2">1</span>
+                                发起协作时
+                            </h4>
+                            <div class="ml-10 space-y-4">
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <span class="font-bold">用"火力召唤"系统：</span> 这是最高优先级通道。请务必清晰填写 客户信息、时间窗口、需要我解决的具体问题以及您已了解的背景信息。
+                                    </p>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <span class="font-bold">提供充足上下文：</span> 如果是客户问题，请提前了解并告知客户的操作步骤、报错截图、环境信息（如操作系统、影刀版本）。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-bold text-secondary mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-secondary text-white rounded-full flex items-center justify-center mr-2">2</span>
+                                技术方案评估时
+                            </h4>
+                            <div class="ml-10 space-y-4">
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <span class="font-bold">提前同步资料：</span> 如果需要我参与客户拜访或方案评估，请提前分享客户需求文档、现有流程或竞品方案，以便我进行技术预研。
+                                    </p>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <span class="font-bold">明确我的角色：</span> 提前沟通好在会议中需要我承担的角色——是技术讲解、可行性分析，还是现场Demo支持。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-bold text-accent mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-2">3</span>
+                                问题跟进时
+                            </h4>
+                            <div class="ml-10 space-y-4">
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <span class="font-bold">利用飞书待办：</span> 对于有明确截止时间或需要我后续跟进的任务，可通过飞书待办@我，我会将其纳入个人日程管理。
+                                    </p>
+                                </div>
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <span class="font-bold">同步结论与后续：</span> 问题解决或会议结束后，建议在相关群聊或文档中简要同步结论及下一步行动计划，确保信息对齐。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 注意事项 -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">注意事项与偏好</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-info-circle text-primary mr-2"></i>
+                            信息偏好
+                        </h3>
+                        <p class="text-gray-700">
+                            技术讨论中，截图、日志文件、错误代码等信息价值远高于文字描述，请尽量提供。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-clock-o text-secondary mr-2"></i>
+                            预留时间
+                        </h3>
+                        <p class="text-gray-700">
+                            如需我的帮忙，可以预约我的固定时间段（如半天的客户拜访支持），不过请至少提前1个工作日通过私信沟通确认。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-bug text-accent mr-2"></i>
+                            交流障碍
+                        </h3>
+                        <p class="text-gray-700">
+                           我情绪稳定，不擅长抽象交流，有事直接说就可以，不用担心麻烦我或者不合适
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-card p-8 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-graduation-cap text-yellow-600 mr-2"></i>
+                            学习与分享
+                        </h3>
+                        <p class="text-gray-700">
+                            如果您有感兴趣的技术话题或希望我分享某方面的经验，欢迎随时向我提出，我喜欢钻研一些技术方面的问题。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50 rounded-xl p-8 mt-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/7ccd08f908674748a8ef4b942cd6c2bb~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=2026031315573598C8C3130C763A64ADE9&amp;rrcfp=f06b921b&amp;x-expires=1775980699&amp;x-signature=JGBgoMogVxVmx%2Fhrx2L%2BKroAJOs%3D" alt="技术支持" class="w-12 h-12">
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">技术支持承诺</h3>
+                            <p class="text-gray-700">
+                                作为您的技术后盾，我承诺提供专业、高效的RPA技术支持。无论是复杂的解决方案，还是紧急的系统故障排查，我都会全力以赴，确保您的自动化项目顺利运行。
+                            </p>
+                            <p class="text-gray-700 mt-2 font-medium">
+                                让我们一起，用技术驱动效率，用专业创造价值！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区域 -->
+    <section id="contact" class="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">联系我</h2>
+                <p class="text-xl text-gray-600 mb-8">有技术问题需要解决？想预约我的时间？请使用以下方式联系我！</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://www.feishu.cn/invitation/page/add_contact/?token=9d9oa65e-77b4-4cf1-ba1f-7d7b683198a1&amp;unique_id=cB8VsAKLJ3xcApZ5VyMcfw==" target="_blank" class="flex items-center bg-primary hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg">
+                        <i class="fa fa-paper-plane mr-2"></i>
+                        飞书私信
+                    </a>
+                    <a href="https://www.feishu.cn/calendar/share/calendar?token=ad5f2XLnlo8aCECAF6zSxS1YLg6u_v9DAHhYFRB10-T5OXr63FcR9TmkC1MUEVfRbIXmREp7dA==" target="_blank" class="flex items-center bg-secondary hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg">
+                        <i class="fa fa-calendar mr-2"></i>
+                        查看日程
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-lg font-bold flex items-center">
+                        <i class="fa fa-shield mr-2"></i>
+                        卡力 | RPA技术支持专家
+                    </p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-envelope text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-phone text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-6 text-center text-gray-400 text-sm">
+                <p>© 2026 卡力个人使用说明书. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 初始化 AOS 动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2', 'shadow-md');
+                    navbar.classList.remove('py-3', 'shadow-sm');
+                } else {
+                    navbar.classList.add('py-3', 'shadow-sm');
+                    navbar.classList.remove('py-2', 'shadow-md');
+                }
+            });
+            
+            // 移动端菜单切换
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // 关闭移动端菜单
+                        mobileMenu.classList.add('hidden');
+                        
+                        // 滚动到目标位置
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 添加打字机效果到副标题
+            const subtitle = document.querySelector('.typewriter + p');
+            if (subtitle) {
+                const text = subtitle.textContent;
+                subtitle.textContent = '';
+                let i = 0;
+                
+                function typeWriter() {
+                    if (i < text.length) {
+                        subtitle.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 100);
+                    }
+                }
+                
+                // 等待主标题打字效果完成后开始
+                setTimeout(typeWriter, 4000);
+            }
+            
+            // 技能条动画
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            }
+            
+            function animateSkillBars() {
+                skillBars.forEach(bar => {
+                    if (isInViewport(bar)) {
+                        const width = bar.style.width;
+                        bar.style.width = '0';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    }
+                });
+            }
+            
+            // 监听滚动事件
+            window.addEventListener('scroll', animateSkillBars);
+            
+            // 初始检查
+            animateSkillBars();
+        });
+    </script>
+
+
+</body></html>
